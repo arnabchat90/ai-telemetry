@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: clickhouse
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: clickhouse
+  template:
+    metadata:
+      labels:
+        app: clickhouse
+    spec:
+      containers:
+        - name: clickhouse
+          image: clickhouse/clickhouse-server:latest
+          ports:
+            - containerPort: 8123
+            - containerPort: 9000
+          volumeMounts:
+            - name: users-config
+              mountPath: /etc/clickhouse-server/users.d/custom-users.xml
+              subPath: users.xml
+      volumes:
+        - name: users-config
+          configMap:
+            name: clickhouse-users-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: clickhouse
+spec:
+  type: NodePort
+  selector:
+    app: clickhouse
+  ports:
+    - name: tcp-native
+      port: 9000
+      targetPort: 9000
+      nodePort: 30400
+    - name: http-ui
+      port: 8123
+      targetPort: 8123
+      nodePort: 31300

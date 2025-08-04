@@ -1,0 +1,80 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: post-eval-service
+  namespace: ai-telemetry
+  labels:
+    app: post-eval-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: post-eval-service
+  template:
+    metadata:
+      labels:
+        app: post-eval-service
+    spec:
+      containers:
+        - name: post-eval
+          image: post-eval-service:latest
+          imagePullPolicy: Never # For local development
+          ports:
+            - containerPort: 8000
+              name: http
+          env:
+            - name: CLICKHOUSE_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: post-eval-config
+                  key: CLICKHOUSE_HOST
+            - name: CLICKHOUSE_PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: post-eval-config
+                  key: CLICKHOUSE_PORT
+            - name: CLICKHOUSE_USER
+              valueFrom:
+                configMapKeyRef:
+                  name: post-eval-config
+                  key: CLICKHOUSE_USER
+            - name: CLICKHOUSE_DATABASE
+              valueFrom:
+                configMapKeyRef:
+                  name: post-eval-config
+                  key: CLICKHOUSE_DATABASE
+            - name: CLICKHOUSE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: post-eval-secrets
+                  key: CLICKHOUSE_PASSWORD
+            - name: OPENAI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: post-eval-secrets
+                  key: OPENAI_API_KEY
+            - name: OPENAI_MODEL
+              valueFrom:
+                configMapKeyRef:
+                  name: post-eval-config
+                  key: OPENAI_MODEL
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "250m"
+            limits:
+              memory: "512Mi"
+              cpu: "500m"
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 30
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 5
+      restartPolicy: Always

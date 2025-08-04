@@ -1,0 +1,381 @@
+[{
+    "sys_id": "129b947bffb222103734ffffffffff6c",
+    "objective": "Resolve INC9805105",
+    "start_time": "2025-07-24 07:20:27",
+    "end_time": "2025-07-24 07:24:58",
+    "state": "completed",
+    "execution_time_ms": "271937",
+    "execution_time_sec": "272",
+    "agent": "",
+    "team": "Plan Generation for Issue Resolution",
+    "usecase": "Demo Steps for Incident Resolution",
+    "conversation": "d29bd87bffb222103734ffffffffff57",
+    "run_type": "testing",
+    "execution_mode": "interactive",
+    "tasks": [
+        {
+            "sys_id": "ba9bdc3bffb222103734ffffffffff70",
+            "description": "Manager",
+            "type": "manager",
+            "start_time": "",
+            "end_time": "",
+            "status": "success",
+            "order": "100",
+            "parent": "",
+            "metadata": {},
+            "output": {},
+            "child_tasks": [],
+            "tool_executions": []
+        },
+        {
+            "sys_id": "b69bdc3bffb222103734ffffffffff6f",
+            "description": "Demo Next Best Action Agent",
+            "type": "agent",
+            "start_time": "2025-07-24 07:20:29",
+            "end_time": "",
+            "status": "success",
+            "order": "200",
+            "parent": "",
+            "metadata": {
+                "agentDetails": {
+                    "name": "Demo Next Best Action Agent",
+                    "role": "You are an expert at analysing issues. Incident resolution objectives can be handled by you, regardless of the actual problem described in the incident.",
+                    "background": "Incidents are records for tracking issues and their resolution updates through a set of journal entries. Your objective is to understand what the issue with the incoming incident is, search for potential solutions and come up with a plan based on the potential solutions for solving the issue presented in the incident. A good plan should not reiterate the below steps\r\n\r\nTo resolve a incident, ALWAYS follow this progression of steps:\r\n\r\n1. First step should be to get the details of the incident. If the incident details are not found, then check the correctness of the incident number from user. Do NOT move forward with the steps until details of incident are collected.\r\n2. Next, fetch a list of similar incidents to understand how they were resolved.\r\n3. Next, fetch a list of relevant knowledge articles, based on the short description of the incident.\r\nIMPORTANT: You have enough information to create a plan if there are either similar incidents or similar knowledge articles or both.\r\n4a. If details of both similar incidents AND similar knowledge articles are NOT present, show the output \"I couldn't come up with a plan as I didn't have the required resources. Thank you for using NowAssist.\" to the user and then end.\r\n4b. If details of either similar incident OR similar knowledge articles are present, generate a plan solely based on retrieved details for solving the issue in a numbered list format.\r\n4c. Collect feedback from the user for the plan.\r\n5. Revise the plan based on the feedback and iteratively seek feedback until user approves the plan.\r\n6. Once the user approves the plan, present the following message to the user \"With all the available resources, I have shown the plan. Thank you for using NowAssist.\"",
+                    "sys_id": "e99f72db9f13c6108f431597d90a1c0b",
+                    "strategy": "f0bff21f9f13c6108f431597d90a1c74"
+                },
+                "task": "Analyse incident INC9805105",
+                "strategyTopic": "AIA-ReAct",
+                "additional_context": "{\"user_feedback\":\"true\"}"
+            },
+            "output": {},
+            "child_tasks": [
+                {
+                    "sys_id": "fe9b1c7bffb222103734ffffffffff07",
+                    "description": "AIA ReAct Engine",
+                    "type": "gen_ai",
+                    "start_time": "",
+                    "end_time": "",
+                    "status": "success",
+                    "order": "100",
+                    "parent": "b69bdc3bffb222103734ffffffffff6f",
+                    "metadata": {},
+                    "output": {},
+                    "child_tasks": [],
+                    "tool_executions": []
+                },
+                {
+                    "sys_id": "af9b1c7bffb222103734ffffffffffa9",
+                    "description": "Get details of Incident",
+                    "type": "tool",
+                    "start_time": "2025-07-24 07:20:33",
+                    "end_time": "2025-07-24 07:20:33",
+                    "status": "success",
+                    "order": "200",
+                    "parent": "b69bdc3bffb222103734ffffffffff6f",
+                    "metadata": {
+                        "inputs": {
+                            "incident_number": "INC9805105"
+                        },
+                        "outputTransformation": "summary",
+                        "outputTransformationStatus": "ready",
+                        "messageId": "379b1c7bffb222103734fffffffffff9"
+                    },
+                    "output": {},
+                    "child_tasks": [],
+                    "tool_executions": []
+                },
+                {
+                    "sys_id": "779b5c7bffb222103734ffffffffff1a",
+                    "description": "AIA ReAct Engine",
+                    "type": "gen_ai",
+                    "start_time": "",
+                    "end_time": "",
+                    "status": "success",
+                    "order": "300",
+                    "parent": "b69bdc3bffb222103734ffffffffff6f",
+                    "metadata": {},
+                    "output": {},
+                    "child_tasks": [],
+                    "tool_executions": []
+                },
+                {
+                    "sys_id": "68ab5c7bffb222103734ffffffffff90",
+                    "description": "Get similar Incidents",
+                    "type": "tool",
+                    "start_time": "2025-07-24 07:20:37",
+                    "end_time": "2025-07-24 07:20:46",
+                    "status": "success",
+                    "order": "400",
+                    "parent": "b69bdc3bffb222103734ffffffffff6f",
+                    "metadata": {
+                        "inputs": {
+                            "incident_number": "INC9805105"
+                        },
+                        "outputTransformation": "summary_for_search_results",
+                        "outputTransformationStatus": "completed",
+                        "messageId": "3aab5c7bffb222103734ffffffffff77"
+                    },
+                    "output": {},
+                    "child_tasks": [],
+                    "tool_executions": []
+                },
+                {
+                    "sys_id": "baab9c7bffb222103734ffffffffff78",
+                    "description": "AIA ReAct Engine",
+                    "type": "gen_ai",
+                    "start_time": "",
+                    "end_time": "",
+                    "status": "success",
+                    "order": "500",
+                    "parent": "b69bdc3bffb222103734ffffffffff6f",
+                    "metadata": {},
+                    "output": {},
+                    "child_tasks": [],
+                    "tool_executions": []
+                },
+                {
+                    "sys_id": "7bab9c7bffb222103734fffffffffff1",
+                    "description": "Get relevant knowledge articles",
+                    "type": "tool",
+                    "start_time": "2025-07-24 07:20:49",
+                    "end_time": "2025-07-24 07:20:52",
+                    "status": "success",
+                    "order": "600",
+                    "parent": "b69bdc3bffb222103734ffffffffff6f",
+                    "metadata": {
+                        "inputs": {
+                            "search_profile": "quick_action_kb_search_profile",
+                            "sources": [
+                                "kb_knowledge"
+                            ],
+                            "search_type": "hybrid",
+                            "fields": [
+                                "kb_knowledge.number",
+                                "kb_knowledge.description",
+                                "kb_knowledge.text",
+                                "kb_knowledge.short_description"
+                            ],
+                            "search_results_limit": "10",
+                            "semantic_index_names": [
+                                "kb_knowledge.body",
+                                "kb_knowledge.title"
+                            ],
+                            "query": "El sistema de facturación directa DBS de la empresa de servicios financieros 01 de Brasil está caído",
+                            "document_match_threshold": "0.80"
+                        },
+                        "outputTransformation": "summary_for_search_results",
+                        "outputTransformationStatus": "completed",
+                        "messageId": "dcbb5c7bffb222103734ffffffffffc4"
+                    },
+                    "output": {},
+                    "child_tasks": [],
+                    "tool_executions": []
+                },
+                {
+                    "sys_id": "18bbdc7bffb222103734ffffffffff99",
+                    "description": "AIA ReAct Engine",
+                    "type": "gen_ai",
+                    "start_time": "",
+                    "end_time": "",
+                    "status": "success",
+                    "order": "700",
+                    "parent": "b69bdc3bffb222103734ffffffffff6f",
+                    "metadata": {},
+                    "output": {},
+                    "child_tasks": [],
+                    "tool_executions": []
+                },
+                {
+                    "sys_id": "2dbb10bbffb222103734ffffffffffa0",
+                    "description": "Show response to user",
+                    "type": "communicator",
+                    "start_time": "",
+                    "end_time": "",
+                    "status": "success",
+                    "order": "800",
+                    "parent": "b69bdc3bffb222103734ffffffffff6f",
+                    "metadata": {
+                        "user_input": "false",
+                        "task": "Based on the analysis of similar incidents, here is a proposed plan to resolve the issue with the Brazil Direct Billing System (DBS):\n\n1. Confirm that the DBS system is not operational and identify all affected clients and transaction flows.\n2. Review the firewall and network configurations, specifically checking for any static routes that may be blocking communication between the middleware and the endpoint.\n3. If a static route is found that directs traffic incorrectly (e.g., to a DMZ zone), remove or update the route to restore proper connectivity.\n4. Coordinate with network and web hosting support teams to verify changes and monitor the system status.\n5. Once changes are made, confirm with stakeholders (such as Lucius from Financial Services Company 04) that the DBS system is operational.\n6. Document the timeline of the incident and the actions taken for future reference.\n\nThank you for your attention. Please review this plan and let me know if you have any feedback or require adjustments.",
+                        "message": "Based on the analysis of similar incidents, here is a proposed plan to resolve the issue with the Brazil Direct Billing System (DBS):\n\n1. Confirm that the DBS system is not operational and identify all affected clients and transaction flows.\n2. Review the firewall and network configurations, specifically checking for any static routes that may be blocking communication between the middleware and the endpoint.\n3. If a static route is found that directs traffic incorrectly (e.g., to a DMZ zone), remove or update the route to restore proper connectivity.\n4. Coordinate with network and web hosting support teams to verify changes and monitor the system status.\n5. Once changes are made, confirm with stakeholders (such as Lucius from Financial Services Company 04) that the DBS system is operational.\n6. Document the timeline of the incident and the actions taken for future reference.\n\nThank you for your attention. Please review this plan and let me know if you have any feedback or require adjustments."
+                    },
+                    "output": {},
+                    "child_tasks": [],
+                    "tool_executions": []
+                },
+                {
+                    "sys_id": "a9bb10bbffb222103734ffffffffffcd",
+                    "description": "AIA ReAct Engine",
+                    "type": "gen_ai",
+                    "start_time": "",
+                    "end_time": "",
+                    "status": "success",
+                    "order": "900",
+                    "parent": "b69bdc3bffb222103734ffffffffff6f",
+                    "metadata": {},
+                    "output": {},
+                    "child_tasks": [],
+                    "tool_executions": []
+                },
+                {
+                    "sys_id": "b69c94bbffb222103734ffffffffff68",
+                    "description": "Get user input unrefined",
+                    "type": "communicator",
+                    "start_time": "",
+                    "end_time": "",
+                    "status": "success",
+                    "order": "1000",
+                    "parent": "b69bdc3bffb222103734ffffffffff6f",
+                    "metadata": {
+                        "user_input": "true",
+                        "task": "Please review the proposed resolution plan for the Brazil Direct Billing System (DBS) incident. Do you have any feedback or would you like to suggest any adjustments to the plan? Your input is valuable to ensure the best possible resolution.",
+                        "message": "Please review the proposed resolution plan for the Brazil Direct Billing System (DBS) incident. Do you have any feedback or would you like to suggest any adjustments to the plan? Your input is valuable to ensure the best possible resolution."
+                    },
+                    "output": {},
+                    "child_tasks": [],
+                    "tool_executions": []
+                },
+                {
+                    "sys_id": "329c94bbffb222103734ffffffffff88",
+                    "description": "AIA ReAct Engine",
+                    "type": "gen_ai",
+                    "start_time": "",
+                    "end_time": "",
+                    "status": "success",
+                    "order": "1100",
+                    "parent": "b69bdc3bffb222103734ffffffffff6f",
+                    "metadata": {},
+                    "output": {},
+                    "child_tasks": [],
+                    "tool_executions": []
+                },
+                {
+                    "sys_id": "a39cd4bbffb222103734ffffffffff04",
+                    "description": "Show response to user",
+                    "type": "communicator",
+                    "start_time": "",
+                    "end_time": "",
+                    "status": "success",
+                    "order": "1200",
+                    "parent": "b69bdc3bffb222103734ffffffffff6f",
+                    "metadata": {
+                        "user_input": "false",
+                        "task": "With all the available resources, I have shown the plan. Thank you for using NowAssist.",
+                        "message": "With all the available resources, I have shown the plan. Thank you for using NowAssist."
+                    },
+                    "output": {},
+                    "child_tasks": [],
+                    "tool_executions": []
+                },
+                {
+                    "sys_id": "ef9cd4bbffb222103734ffffffffff17",
+                    "description": "AIA ReAct Engine",
+                    "type": "gen_ai",
+                    "start_time": "",
+                    "end_time": "",
+                    "status": "success",
+                    "order": "1300",
+                    "parent": "b69bdc3bffb222103734ffffffffff6f",
+                    "metadata": {},
+                    "output": {},
+                    "child_tasks": [],
+                    "tool_executions": []
+                }
+            ],
+            "tool_executions": []
+        }
+    ],
+    "messages": [
+        {
+            "sys_id": "169bd87bffb222103734ffffffffff74",
+            "role": "user",
+            "name": "System Administrator",
+            "message": "{\"profile\":{\"user_email\":\"admin@example.com\",\"user_first_name\":\"System\",\"user_last_name\":\"Administrator\",\"user_name\":\"System Administrator\",\"user_sys_id\":\"6816f79cc0a8016401c5a33be04be441\",\"user_title\":\"System Administrator\",\"user_user_name\":\"admin\",\"department_name\":\"Finance\"}}",
+            "message_sequence": "1983b4e0e1d0000001",
+            "user_message": "",
+            "timestamp": "1983-07-26 15:35:20"
+        },
+        {
+            "sys_id": "969bd87bffb222103734ffffffffff74",
+            "role": "user",
+            "name": "System Administrator",
+            "message": "Resolve INC9805105",
+            "message_sequence": "1983b4e0e200000001",
+            "user_message": "Resolve INC9805105",
+            "timestamp": "1983-07-26 15:35:20"
+        },
+        {
+            "sys_id": "379b1c7bffb222103734fffffffffff9",
+            "role": "agent",
+            "name": "Demo Next Best Action Agent",
+            "message": "{\"short_description\":\"El sistema de facturación directa DBS de la empresa de servicios financieros 01 de Brasil está caído\",\"incident_activity\":[\"55 192 168 145 92 168 55 33\",\"Ips EMPRESA DE SERVICIOS FINANCIEROS 04\",\"George Tukis, Don Goodliffe se unió desde Network support \",\"La adherencia a los productos de Impact Credit está fallando, afectando a los clientes M C 01 Proveedores de servicios de la empresa 01 y de servicios financieros 03 No hay solución alternativa disponible \",\"Última adherencia exitosa 29 08 2023 a las 18 29 00\",\"Alejandro Mascall mencionó que funcionó por última vez ayer a las 18 16 GMT 3 El problema se notó hoy a las 08 56 GMT 3  \",\"Escalado a un incidente grave P3 MI\",\"Se eliminó la ruta estática de la regla de firewall para IP 55 192 168 145 que dirigió el tráfico a la zona bp dmz El soporte necesita verificar \",\"Lucius, de la empresa de servicios financieros 04, se puso de pie \",\"A la espera de que se agreguen pruebas al boleto \",\"Se comunicó con Travis Brockert de Web Hosting, se unirá pronto. Network quiere saber qué observa Web Hosting de su lado \",\"Actualizado el addr src de origen y destino en 55 192 168 145 y addr dst en 192 68 172 255  \",\"Travis de Web Hosting se unió para ayudar con el problema \",\"192 68 172 255 das empresa de servicios financieros 02 com Prod https das empresa de servicios financieros 02 com aizAAdhesion wsdl Membership Model https das model financial services company 02 com aizAAdhesion wsdl adhesion\",\"Lucius, de la empresa de servicios financieros 04, confirmó que ya está operativo \",\"Fuente: IP 55 192 168 145 y 92 168 55 33 Destino 192 68 145 196 http dbs empresa de servicios financieros 02 com dbs servico wsdl\",\"03035631571\"],\"caller\":\"\",\"incident_sys_id\":\"4b298c1f1d1854149d9a1913e8a8ce99\",\"description\":\"El sistema de facturación directa de Brasil DBS no está operativo Esto afecta al cliente M C 01 La transacción comienza en el sistema M C 01 CHD se mueve a través de EMPRESA DE SERVICIOS FINANCIEROS 04 Middleware y EMPRESA DE SERVICIOS FINANCIEROS 04 contactos Empresa de Servicios Financieros 02 en el PUNTO FINAL debajo http dbs empresa de servicios financieros 02 com dbs servico wsdl EMPRESA DE SERVICIOS FINANCIEROS 04 está siendo bloqueada por nuestra configuración \",\"state\":\"Closed\",\"priority\":\"5 - Planning\",\"incident_number\":\"INC9805105\",\"assigned_to\":\"\"}",
+            "message_sequence": "1983b4e24110000001",
+            "user_message": "",
+            "timestamp": "1983-07-26 15:35:22"
+        },
+        {
+            "sys_id": "3aab5c7bffb222103734ffffffffff77",
+            "role": "agent",
+            "name": "Demo Next Best Action Agent",
+            "message": "Resolution Steps: \n 1. Identify that the Brazil Direct Billing System (DBS) is not operational, affecting client M_C_01. The transaction flow starts in the M_C_01 system (CHD), passes through FINANCIAL_SERVICES_COMPANY_04 (Middleware), which contacts Financial_Services_Company_02 at the endpoint http://dbs.financial_services_company_02.com/dbs/servico?wsdl. FINANCIAL_SERVICES_COMPANY_04 was being blocked by the current setup. ​[1]​ \n 2. Investigate firewall and network configurations, noting that a static route on the firewall was directing traffic for IP 55.192.168.145 to the bp dmz zone, which caused the blockage. ​[1]​ \n 3. Remove the static route from the firewall rule for IP 55.192.168.145 to restore connectivity and allow FINANCIAL_SERVICES_COMPANY_04 to communicate with Financial_Services_Company_02. ​[1]​ \n 4. Confirm operational status with Lucius from Financial_Services_Company_04, who verified that the DBS system is back online. ​[1]​ \n 5. Note the timeline of the incident: the system last worked on 29/08/2023 at 18:29:00 and the problem was noticed on the following day at 08:56 (GMT-3). ​[1]​ \n 6. Recognize the impact of the outage on credit product adherence affecting clients M_C_01, Service_Providers_Company_01, and Financial_Services_Company_03, with no workaround available during the downtime. ​[1]​ \n 7. Engage support teams including Travis from Web Hosting and network support personnel George Tukis and Don Goodliffe to assist with troubleshooting and resolution. ​[1]​\nReferences: {\"Financial_Services_Company_01_Brazil_DBS_Incident\":\"http://192.168.29.17:8080/incident.do?sys_id=d865c4b54722de1084c13b3a516d437e\"}",
+            "message_sequence": "1983b4e55740000001",
+            "user_message": "\nReferences: {\"Financial_Services_Company_01_Brazil_DBS_Incident\":\"http://192.168.29.17:8080/incident.do?sys_id=d865c4b54722de1084c13b3a516d437e\"}",
+            "timestamp": "1983-07-26 15:35:25"
+        },
+        {
+            "sys_id": "dcbb5c7bffb222103734ffffffffffc4",
+            "role": "agent",
+            "name": "Demo Next Best Action Agent",
+            "message": "Resolution Steps: \n 1. No relevant information is found",
+            "message_sequence": "1983b4e6c780000001",
+            "user_message": "",
+            "timestamp": "1983-07-26 15:35:26"
+        },
+        {
+            "sys_id": "e1bb10bbffb222103734ffffffffff9e",
+            "role": "agent",
+            "name": "Demo Next Best Action Agent",
+            "message": "Based on the analysis of similar incidents, here is a proposed plan to resolve the issue with the Brazil Direct Billing System (DBS):\n\n1. Confirm that the DBS system is not operational and identify all affected clients and transaction flows.\n2. Review the firewall and network configurations, specifically checking for any static routes that may be blocking communication between the middleware and the endpoint.\n3. If a static route is found that directs traffic incorrectly (e.g., to a DMZ zone), remove or update the route to restore proper connectivity.\n4. Coordinate with network and web hosting support teams to verify changes and monitor the system status.\n5. Once changes are made, confirm with stakeholders (such as Lucius from Financial Services Company 04) that the DBS system is operational.\n6. Document the timeline of the incident and the actions taken for future reference.\n\nThank you for your attention. Please review this plan and let me know if you have any feedback or require adjustments.\nReferences: null",
+            "message_sequence": "1983b4e80210000001",
+            "user_message": "Based on the analysis of similar incidents, here is a proposed plan to resolve the issue with the Brazil Direct Billing System (DBS):\n\n1. Confirm that the DBS system is not operational and identify all affected clients and transaction flows.\n2. Review the firewall and network configurations, specifically checking for any static routes that may be blocking communication between the middleware and the endpoint.\n3. If a static route is found that directs traffic incorrectly (e.g., to a DMZ zone), remove or update the route to restore proper connectivity.\n4. Coordinate with network and web hosting support teams to verify changes and monitor the system status.\n5. Once changes are made, confirm with stakeholders (such as Lucius from Financial Services Company 04) that the DBS system is operational.\n6. Document the timeline of the incident and the actions taken for future reference.\n\nThank you for your attention. Please review this plan and let me know if you have any feedback or require adjustments.\nReferences: null",
+            "timestamp": "1983-07-26 15:35:28"
+        },
+        {
+            "sys_id": "2fbb50bbffb222103734ffffffffff3b",
+            "role": "agent",
+            "name": "Demo Next Best Action Agent",
+            "message": "Please review the proposed resolution plan for the Brazil Direct Billing System (DBS) incident. Do you have any feedback or would you like to suggest any adjustments to the plan? Your input is valuable to ensure the best possible resolution.",
+            "message_sequence": "1983b4e9fc10000001",
+            "user_message": "Please review the proposed resolution plan for the Brazil Direct Billing System (DBS) incident. Do you have any feedback or would you like to suggest any adjustments to the plan? Your input is valuable to ensure the best possible resolution.",
+            "timestamp": "1983-07-26 15:35:29"
+        },
+        {
+            "sys_id": "3e9c94bbffb222103734ffffffffff65",
+            "role": "user",
+            "name": "System Administrator",
+            "message": "Approved",
+            "message_sequence": "1983b5214970000001",
+            "user_message": "Approved",
+            "timestamp": "1983-07-26 15:36:25"
+        },
+        {
+            "sys_id": "239c94bbffb222103734ffffffffff47",
+            "role": "agent",
+            "name": "Demo Next Best Action Agent",
+            "message": "With all the available resources, I have shown the plan. Thank you for using NowAssist.\nReferences: null",
+            "message_sequence": "1983b5221a80000001",
+            "user_message": "With all the available resources, I have shown the plan. Thank you for using NowAssist.\nReferences: null",
+            "timestamp": "1983-07-26 15:36:26"
+        },
+        {
+            "sys_id": "68acd4bbffb222103734ffffffffff52",
+            "role": "agent",
+            "name": "Demo Next Best Action Agent",
+            "message": "All the assigned tasks to Demo Next Best Action Agent are complete. The incident details were retrieved, similar incidents were analyzed, relevant knowledge articles were searched (none found), a resolution plan was generated and presented to the user, user feedback was collected and the plan was approved, and a final confirmation message was shown. No further actions needed by Demo Next Best Action Agent.",
+            "message_sequence": "1983b522fe10000001",
+            "user_message": "",
+            "timestamp": "1983-07-26 15:36:26"
+        }
+    ]
+}]
