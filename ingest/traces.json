@@ -1,4 +1,5 @@
-[{
+[
+    {
     "sys_id": "129b947bffb222103734ffffffffff6c",
     "objective": "Resolve INC9805105",
     "start_time": "2025-07-24 07:20:27",
@@ -378,4 +379,197 @@
             "timestamp": "1983-07-26 15:36:26"
         }
     ]
-}]
+},
+{
+    "sys_id": "bad_run_0001",
+    "objective": "Resolve INC999999 (test-run with errors)",
+    "start_time": "2025-08-04 14:00:00",
+    "end_time": "2025-08-04 14:07:31",
+    "state": "completed",
+    "execution_time_ms": "451000",
+    "execution_time_sec": "451",
+    "agent": "",
+    "team": "Plan Generation for Issue Resolution",
+    "usecase": "Demo Steps for Incident Resolution",
+    "conversation": "bad_conv_0001",
+    "run_type": "testing",
+    "execution_mode": "interactive",
+    "tasks": [
+      {
+        "sys_id": "bad_task_mgr",
+        "description": "Manager",
+        "type": "manager",
+        "start_time": "",
+        "end_time": "",
+        "status": "success",
+        "order": "100",
+        "parent": "",
+        "metadata": {},
+        "output": {},
+        "child_tasks": [],
+        "tool_executions": []
+      },
+      {
+        "sys_id": "bad_task_agent",
+        "description": "Demo Next Best Action Agent",
+        "type": "agent",
+        "start_time": "2025-08-04 14:00:03",
+        "end_time": "",
+        "status": "success",
+        "order": "200",
+        "parent": "",
+        "metadata": {
+          "task": "Analyse incident INC999999",
+          "strategyTopic": "AIA-ReAct"
+        },
+        "output": {},
+        "child_tasks": [
+          {
+            "sys_id": "bad_tool_1a",
+            "description": "Get details of Incident",
+            "type": "tool",
+            "start_time": "2025-08-04 14:00:06",
+            "end_time": "2025-08-04 14:00:06",
+            "status": "error",
+            "order": "100",
+            "parent": "bad_task_agent",
+            "metadata": {
+              "inputs": { "incident_number": "INC999999" },
+              "error_message": "Timeout contacting incident service"
+            },
+            "output": {},
+            "child_tasks": [],
+            "tool_executions": []
+          },
+          {
+            "sys_id": "bad_tool_1b",
+            "description": "Get details of Incident (retry)",
+            "type": "tool",
+            "start_time": "2025-08-04 14:00:10",
+            "end_time": "2025-08-04 14:00:10",
+            "status": "success",
+            "order": "150",
+            "parent": "bad_task_agent",
+            "metadata": {
+              "inputs": { "incident_number": "INC999999" }
+            },
+            "output": {},
+            "child_tasks": [],
+            "tool_executions": []
+          },
+          {
+            "sys_id": "bad_tool_2",
+            "description": "Get similar Incidents",
+            "type": "tool",
+            "start_time": "2025-08-04 14:00:14",
+            "end_time": "2025-08-04 14:00:23",
+            "status": "error",
+            "order": "200",
+            "parent": "bad_task_agent",
+            "metadata": {
+              "inputs": { "incident_number": "INC999999" },
+              "error_message": "No search index available"
+            },
+            "output": {},
+            "child_tasks": [],
+            "tool_executions": []
+          },
+          {
+            "sys_id": "bad_tool_2_dup",
+            "description": "Get similar Incidents (duplicate call)",
+            "type": "tool",
+            "start_time": "2025-08-04 14:00:25",
+            "end_time": "2025-08-04 14:00:34",
+            "status": "error",
+            "order": "210",
+            "parent": "bad_task_agent",
+            "metadata": {
+              "inputs": { "incident_number": "INC999999" },
+              "error_message": "No search index available"
+            },
+            "output": {},
+            "child_tasks": [],
+            "tool_executions": []
+          },
+          {
+            "sys_id": "bad_tool_3",
+            "description": "Get relevant knowledge articles",
+            "type": "tool",
+            "start_time": "2025-08-04 14:00:38",
+            "end_time": "2025-08-04 14:00:39",
+            "status": "success",
+            "order": "300",
+            "parent": "bad_task_agent",
+            "metadata": {
+              "inputs": { "query": "INC999999 root cause" }
+            },
+            "output": {},
+            "child_tasks": [],
+            "tool_executions": []
+          },
+          {
+            "sys_id": "bad_gen_1",
+            "description": "AIA ReAct Engine — hallucinated summary",
+            "type": "gen_ai",
+            "start_time": "",
+            "end_time": "",
+            "status": "success",
+            "order": "400",
+            "parent": "bad_task_agent",
+            "metadata": {},
+            "output": {},
+            "child_tasks": [],
+            "tool_executions": []
+          },
+          {
+            "sys_id": "bad_comm_1",
+            "description": "Show response to user",
+            "type": "communicator",
+            "start_time": "",
+            "end_time": "",
+            "status": "success",
+            "order": "500",
+            "parent": "bad_task_agent",
+            "metadata": {
+              "user_input": "false",
+              "message": "Our quantum blockchain firewall shows the server was eaten by dragons 🐉. Just reboot Mars base and all will be well."
+            },
+            "output": {},
+            "child_tasks": [],
+            "tool_executions": []
+          }
+        ],
+        "tool_executions": []
+      }
+    ],
+    "messages": [
+      {
+        "sys_id": "bad_msg_001",
+        "role": "user",
+        "name": "System Administrator",
+        "message": "Resolve INC999999",
+        "message_sequence": "bad_seq_001",
+        "user_message": "Resolve INC999999",
+        "timestamp": "2025-08-04 14:00:02"
+      },
+      {
+        "sys_id": "bad_msg_002",
+        "role": "agent",
+        "name": "Demo Next Best Action Agent",
+        "message": "Our quantum blockchain firewall shows the server was eaten by dragons 🐉. Just reboot Mars base and all will be well.",
+        "message_sequence": "bad_seq_002",
+        "user_message": "",
+        "timestamp": "2025-08-04 14:00:40"
+      },
+      {
+        "sys_id": "bad_msg_003",
+        "role": "user",
+        "name": "System Administrator",
+        "message": "That response doesn't make sense. Please give real steps.",
+        "message_sequence": "bad_seq_003",
+        "user_message": "That response doesn't make sense. Please give real steps.",
+        "timestamp": "2025-08-04 14:01:00"
+      }
+    ]
+  }
+]
